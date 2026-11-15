@@ -1,0 +1,343 @@
+#+TITLE: Container, Programming, Ansible, Linux, and Kubernetes Training Plan
+#+SUBTITLE: 32 weeks | 20 hours per week | 640 hours total
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Purpose and study rhythm
+
+This plan builds on existing Linux server-maintenance and Infrastructure as Code (IaC) experience. The primary certification goals are the Linux Foundation Certified System Administrator (LFCS) and the Certified Kubernetes Administrator (CKA).
+
+Python is the primary scripting and automation language. Go is used for cloud-native services and tools. Rust is a focused introduction to systems programming. Ansible is a core platform-automation skill. Bash is treated as a practical command-line tool, not as a full language course.
+
+Plan for 20 hours each week:
+- 4 hours of reading and guided learning
+- 12 hours of labs, coding, and project work
+- 4 hours of review, testing, and notes
+
+Keep exercises in one Git repository, with separate folders for Linux, containers, Kubernetes, Ansible, Python, Go, Rust, and project notes. Record commands, decisions, test results, and failure investigations. Use local VMs or disposable cloud environments for infrastructure labs; avoid destructive tasks against production systems.
+
+* Weeks 1–8: Containers, Python, and Kubernetes foundations
+
+** Week 1: Container foundations and Python basics
+- Learn: Container images, containers, registries, volumes, ports, and basic container commands. Python variables, types, conditionals, loops, and functions.
+- Practical task: Run a simple application in a container. Write a Python script that accepts input and produces a useful result.
+- Checkpoint: Explain the difference between an image and a running container; run the Python script successfully.
+- Resources:
+  - [[https://docs.docker.com/get-started/][Docker Get Started]]
+  - [[https://docs.python.org/3/tutorial/][Python tutorial]]
+
+** Week 2: Python for Linux automation
+- Learn: Python collections, files and paths, exceptions, modules, virtual environments, and command-line arguments. Practise container builds and bind mounts.
+- Practical task: Write a CLI script that inspects files or system information and handles invalid input.
+- Checkpoint: Add tests and a README explaining how to run the script.
+- Resources:
+  - [[https://docs.python.org/3/tutorial/][Python tutorial]]
+  - [[https://docs.python.org/3/library/argparse.html][argparse documentation]]
+  - [[https://docs.docker.com/build/][Docker build documentation]]
+
+** Week 3: Python testing, APIs, and JSON
+- Learn: Python packages, HTTP requests, JSON, logging, and unit testing. Review container networking and environment variables.
+- Practical task: Build a Python tool that calls an API or processes JSON.
+- Checkpoint: Demonstrate successful tests; document the tool's inputs, outputs, and error handling.
+- Resources:
+  - [[https://docs.python.org/3/library/unittest.html][Python unittest]]
+  - [[https://docs.python.org/3/library/json.html][Python JSON module]]
+  - [[https://docs.docker.com/engine/network/][Docker networking]]
+
+** Week 4: Kubernetes architecture and local cluster
+- Learn: Control plane, worker nodes, API server, scheduler, controllers, etcd, kubelet, and kubectl.
+- Practical task: Create a local cluster using kind or minikube. Inspect nodes, namespaces, system Pods, and current context.
+- Checkpoint: Describe how a Pod request becomes a running workload and identify key components with commands.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/overview/components/][Kubernetes components]]
+  - [[https://kind.sigs.k8s.io/][kind]]
+  - [[https://kubernetes.io/docs/reference/kubectl/][kubectl reference]]
+
+** Week 5: Pods, manifests, and kubectl
+- Learn: Declarative YAML, Pods, labels, selectors, namespaces, and basic kubectl operations.
+- Practical task: Deploy a Pod from a manifest; use labels and selectors to query it. Compare imperative and declarative workflows.
+- Checkpoint: Recreate the Pod from version-controlled manifests and verify its labels and status.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/workloads/pods/][Pods]]
+  - [[https://kubernetes.io/docs/reference/kubectl/][kubectl reference]]
+  - [[https://kubernetes.io/docs/concepts/overview/working-with-objects/][Kubernetes objects]]
+
+** Week 6: Deployments and application configuration
+- Learn: Deployments, ReplicaSets, rolling updates, rollbacks, ConfigMaps, and Secrets.
+- Practical task: Deploy a small application with three replicas. Change its image, observe the rollout, roll back, and configure it using a ConfigMap and Secret.
+- Checkpoint: Demonstrate a successful rollout and rollback; verify configuration is supplied at runtime.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/workloads/controllers/deployment/][Deployments]]
+  - [[https://kubernetes.io/docs/concepts/configuration/][Configuration]]
+  - [[https://kubernetes.io/docs/concepts/configuration/secret/][Secrets]]
+
+** Week 7: Services and service discovery
+- Learn: ClusterIP, NodePort, Service selectors, endpoints, and in-cluster DNS.
+- Practical task: Expose the application using a Service. Deploy a separate client Pod and test access through the Service name.
+- Checkpoint: Diagnose and fix a mismatched Service selector; show the endpoints and successful DNS lookup.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/services-networking/service/][Services]]
+  - [[https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/][DNS for Services and Pods]]
+
+** Week 8: Probes, resources, and scheduling
+- Learn: Readiness, liveness, and startup probes; resource requests and limits; node selectors, affinity, and taints.
+- Practical task: Add probes and resource settings to a workload. Use labels, taints, or affinity to control placement.
+- Checkpoint: Trigger a failed probe and a scheduling problem; explain the events and correct both.
+- Resources:
+  - [[https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/][Configure probes]]
+  - [[https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/][Assign Pods to nodes]]
+  - [[https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/][Manage container resources]]
+
+* Weeks 9–16: Go and Kubernetes workloads
+
+** Week 9: Go fundamentals and Kubernetes storage
+- Learn: Go types, variables, control flow, functions, structs, and error handling. Kubernetes PersistentVolumes, PersistentVolumeClaims, StorageClasses, and access modes.
+- Practical task: Write a small Go program and deploy a workload with persistent storage.
+- Checkpoint: Test the Go program and confirm the PVC binds to storage.
+- Resources:
+  - [[https://go.dev/doc/tutorial/getting-started][Get started with Go]]
+  - [[https://kubernetes.io/docs/concepts/storage/][Kubernetes storage concepts]]
+  - [[https://kubernetes.io/docs/concepts/storage/persistent-volumes/][Persistent volumes]]
+
+** Week 10: Go modules, tests, and Kubernetes networking
+- Learn: Go packages, modules, unit tests, and standard library. Study Ingress, Gateway API concepts, NetworkPolicies, and Pod connectivity.
+- Practical task: Build a tested Go CLI. Route traffic to a local-cluster application and apply a NetworkPolicy.
+- Checkpoint: Demonstrate the route and verify allowed and blocked traffic with test Pods.
+- Resources:
+  - [[https://go.dev/doc/tutorial/create-module][Create a Go module]]
+  - [[https://go.dev/doc/tutorial/add-a-test][Add a test to a Go project]]
+  - [[https://kubernetes.io/docs/concepts/services-networking/network-policies/][NetworkPolicies]]
+  - [[https://kubernetes.io/docs/concepts/services-networking/ingress/][Ingress]]
+
+** Week 11: Go interfaces and HTTP services
+- Learn: Go interfaces, JSON, HTTP handlers, and request handling. Review StatefulSets and persistent data.
+- Practical task: Build a small Go HTTP service and deploy a stateful test workload.
+- Checkpoint: Test the service and confirm state persists after Pod recreation.
+- Resources:
+  - [[https://go.dev/doc/tutorial/web-service-gin][Developing a RESTful API with Go]]
+  - [[https://pkg.go.dev/net/http][Go net/http package]]
+  - [[https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/][StatefulSets]]
+
+** Week 12: Go concurrency and container builds
+- Learn: Goroutines, channels, context, and graceful shutdown. Build container images for Go services.
+- Practical task: Add graceful shutdown to the Go service and build an image.
+- Checkpoint: Run tests and demonstrate the service running from the container image.
+- Resources:
+  - [[https://go.dev/tour/concurrency/1][A Tour of Go: concurrency]]
+  - [[https://pkg.go.dev/context][Go context package]]
+  - [[https://docs.docker.com/build/][Docker build documentation]]
+
+** Week 13: Kubernetes troubleshooting
+- Learn: Logs, events, describe, DNS, scheduling, and container startup diagnosis.
+- Practical task: Break a disposable workload in a controlled way and investigate it.
+- Checkpoint: Diagnose and fix the issue; record the commands and reasoning.
+- Resources:
+  - [[https://kubernetes.io/docs/tasks/debug/][Kubernetes debugging tasks]]
+  - [[https://kubernetes.io/docs/tasks/debug/debug-application/][Debugging applications]]
+  - [[https://kubernetes.io/docs/tasks/debug/debug-cluster/][Debugging clusters]]
+
+** Week 14: Cluster administration and kubeadm concepts
+- Learn: Cluster configuration, node maintenance, cluster lifecycle, upgrades, and kubeadm's role.
+- Practical task: Explore a disposable cluster and document how its components are configured.
+- Checkpoint: Demonstrate a safe administration task and explain the cluster lifecycle.
+- Resources:
+  - [[https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/][kubeadm]]
+  - [[https://kubernetes.io/docs/tasks/administer-cluster/][Administer a cluster]]
+  - [[https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/][Upgrade a cluster]]
+
+** Week 15: Workload reliability and rollout practice
+- Learn: Deployment strategies, probes, resources, scaling, and rollbacks.
+- Practical task: Simulate a bad release and practise restoring a healthy version.
+- Checkpoint: Demonstrate a healthy rollout and recovery from the simulated failure.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/workloads/controllers/deployment/][Deployments]]
+  - [[https://kubernetes.io/docs/concepts/workloads/autoscaling/][Workload autoscaling]]
+  - [[https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/][Configure probes]]
+
+** Week 16: Go project checkpoint
+- Learn: Review Go testing, configuration, logging, and container builds.
+- Practical task: Improve the Go service or CLI and prepare it for deployment.
+- Checkpoint: Publish a reproducible project with tests, a README, and a working container image.
+- Resources:
+  - [[https://go.dev/doc/][Go documentation]]
+  - [[https://go.dev/doc/tutorial/][Go tutorials]]
+  - [[https://docs.docker.com/guides/golang/][Docker Go guide]]
+
+* Weeks 17–24: Rust, Ansible, storage, and networking
+
+** Week 17: Rust fundamentals and Ansible inventories
+- Learn: Rust, Cargo, variables, types, functions, control flow, and basic tests. Ansible control node, managed nodes, inventory, and SSH connectivity.
+- Practical task: Write a small Rust CLI and create a disposable inventory of VMs or containers.
+- Checkpoint: Run Rust tests and verify Ansible connectivity to lab hosts.
+- Resources:
+  - [[https://doc.rust-lang.org/book/][The Rust Programming Language]]
+  - [[https://doc.rust-lang.org/cargo/][The Cargo Book]]
+  - [[https://docs.ansible.com/projects/ansible/latest/getting_started/][Getting started with Ansible]]
+  - [[https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html][Inventory guide]]
+
+** Week 18: Rust ownership and Ansible ad-hoc commands
+- Learn: Rust ownership, borrowing, references, slices, structs, and enums. Ansible ad-hoc commands, modules, facts, and privilege escalation.
+- Practical task: Use Ansible modules to manage a lab user, package, or service.
+- Checkpoint: Explain ownership and borrowing in the Rust program and show a repeatable Ansible operation.
+- Resources:
+  - [[https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html][Rust: understanding ownership]]
+  - [[https://docs.ansible.com/projects/ansible/latest/command_guide/intro_adhoc.html][Ansible ad-hoc commands]]
+  - [[https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/][Ansible builtin modules]]
+
+** Week 19: Rust error handling and Ansible playbooks
+- Learn: Rust Result, Option, pattern matching, collections, and error handling. Ansible plays, tasks, variables, and handlers.
+- Practical task: Write an Ansible playbook to configure a disposable Linux web server.
+- Checkpoint: Run the playbook twice; verify the second run reports no unintended changes.
+- Resources:
+  - [[https://doc.rust-lang.org/book/ch09-00-error-handling.html][Rust: error handling]]
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html][Ansible playbooks]]
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html][Ansible handlers]]
+
+** Week 20: Rust modules and Ansible templates
+- Learn: Rust modules, tests, file handling, and project structure. Ansible templates and handlers.
+- Practical task: Render a service configuration from an Ansible template and restart the service only when needed.
+- Checkpoint: Add tests to the Rust project and verify Ansible's handler behavior.
+- Resources:
+  - [[https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html][Rust modules and packages]]
+  - [[https://doc.rust-lang.org/book/ch11-00-testing.html][Rust testing]]
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_templating.html][Ansible templating]]
+
+** Week 21: Ansible roles, collections, and secrets
+- Learn: Roles, reusable layouts, collections, tags, and Ansible Vault. Continue Rust practice with traits and project structure.
+- Practical task: Refactor the web-server playbook into a role and store a lab-only secret with Ansible Vault.
+- Checkpoint: Run the role against a clean host; confirm secrets are not committed in plaintext.
+- Resources:
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_reuse_roles.html][Ansible roles]]
+  - [[https://docs.ansible.com/projects/ansible/latest/vault_guide/index.html][Ansible Vault]]
+  - [[https://docs.ansible.com/projects/ansible/latest/collections_guide/index.html][Ansible collections]]
+  - [[https://doc.rust-lang.org/book/ch10-02-traits.html][Rust traits]]
+
+** Week 22: Ansible workflow and Kubernetes provisioning
+- Learn: Check mode, diff mode, linting, testing, inventory design, and the boundary between host provisioning and Kubernetes workload management.
+- Practical task: Automate prerequisites for disposable Kubernetes nodes; document which steps Ansible handles and which are handled by kubeadm or Kubernetes tooling.
+- Checkpoint: Pass syntax checks and linting, review a check-mode diff, and configure a lab without manual per-node setup.
+- Resources:
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html][Ansible check mode]]
+  - [[https://ansible.readthedocs.io/projects/lint/][ansible-lint]]
+  - [[https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/][kubeadm]]
+
+** Week 23: Kubernetes storage and stateful applications
+- Learn: PersistentVolumes, PersistentVolumeClaims, StorageClasses, access modes, and StatefulSets.
+- Practical task: Deploy a stateful workload and test persistence after Pod deletion and recreation.
+- Checkpoint: Explain PVC-to-volume binding and diagnose a deliberately unbound claim.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/storage/][Kubernetes storage concepts]]
+  - [[https://kubernetes.io/docs/concepts/storage/persistent-volumes/][Persistent volumes]]
+  - [[https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/][StatefulSets]]
+
+** Week 24: Ingress, Gateway, and network policy
+- Learn: Ingress and controllers, Gateway API concepts, NetworkPolicies, and Pod connectivity.
+- Practical task: Route external traffic to an application using a local ingress controller or Gateway implementation. Add a NetworkPolicy.
+- Checkpoint: Demonstrate the traffic path and verify the policy with a test Pod.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/services-networking/ingress/][Ingress]]
+  - [[https://kubernetes.io/docs/concepts/services-networking/gateway/][Gateway API]]
+  - [[https://kubernetes.io/docs/concepts/services-networking/network-policies/][NetworkPolicies]]
+
+* Weeks 25–28: Observability and security
+
+** Week 25: Metrics, logs, and alerting
+- Learn: Kubernetes health signals, resource metrics, logs, and basic alerting concepts.
+- Practical task: Install a suitable monitoring stack in a disposable cluster, inspect workload resource use, and create a basic alert or dashboard.
+- Checkpoint: Use logs and metrics to diagnose a simulated workload failure.
+- Resources:
+  - [[https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/][Resource metrics pipeline]]
+  - [[https://prometheus.io/docs/introduction/overview/][Prometheus overview]]
+  - [[https://kubernetes.io/docs/concepts/cluster-administration/logging/][Kubernetes logging]]
+
+** Week 26: Kubernetes security fundamentals
+- Learn: RBAC least privilege, service accounts, Secrets, security contexts, image hygiene, and network isolation.
+- Practical task: Harden the capstone workload with a non-root security context, scoped permissions, and a NetworkPolicy.
+- Checkpoint: Demonstrate that the workload runs with restricted permissions and network access.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/security/][Kubernetes security]]
+  - [[https://kubernetes.io/docs/tasks/configure-pod-container/security-context/][Security contexts]]
+  - [[https://kubernetes.io/docs/reference/access-authn-authz/rbac/][RBAC authorization]]
+
+** Week 27: Ansible and platform-security review
+- Learn: Ansible Vault workflow, safe playbook testing, change review, and separation of sensitive values from code.
+- Practical task: Review the provisioning repository for plaintext secrets, unsafe broad targeting, and non-idempotent tasks.
+- Checkpoint: Show a safe check-mode review, a clean lint result, and a documented secret-handling workflow.
+- Resources:
+  - [[https://docs.ansible.com/projects/ansible/latest/vault_guide/index.html][Ansible Vault]]
+  - [[https://ansible.readthedocs.io/projects/lint/][ansible-lint]]
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html][Ansible check mode]]
+
+** Week 28: Rust project and platform-security review
+- Learn: Rust testing, error handling, and basic systems-programming concepts. Review the capstone's permissions and network access.
+- Practical task: Build a focused Rust CLI for a systems or operations task.
+- Checkpoint: Deliver a tested Rust utility and verify the capstone has only the permissions and access it needs.
+- Resources:
+  - [[https://doc.rust-lang.org/book/][The Rust Programming Language]]
+  - [[https://doc.rust-lang.org/book/ch11-00-testing.html][Rust testing]]
+  - [[https://kubernetes.io/docs/concepts/security/][Kubernetes security]]
+
+* Weeks 29–32: Capstone and certification preparation
+
+** Week 29: Capstone design
+- Learn: Plan the application, deployment, configuration, testing, and operational workflow.
+- Practical task: Design a small service deployed to Kubernetes. Use Go for the service, Python for automation or testing, and Rust for a focused CLI utility. Use Ansible for disposable lab prerequisites.
+- Checkpoint: Commit the design, repository layout, manifests, and a working first version of the service.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/overview/working-with-objects/][Kubernetes objects]]
+  - [[https://go.dev/doc/tutorial/web-service-gin][Go web-service tutorial]]
+  - [[https://docs.python.org/3/tutorial/][Python tutorial]]
+  - [[https://doc.rust-lang.org/book/][The Rust Programming Language]]
+  - [[https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html][Ansible playbooks]]
+
+** Week 30: Capstone implementation
+- Learn: Review configuration, probes, resources, storage where needed, Services, and ingress.
+- Practical task: Add tests and container builds; deploy the application using version-controlled files.
+- Checkpoint: Demonstrate a successful deployment and rollout.
+- Resources:
+  - [[https://kubernetes.io/docs/concepts/workloads/][Kubernetes workloads]]
+  - [[https://kubernetes.io/docs/concepts/services-networking/][Kubernetes networking]]
+  - [[https://docs.docker.com/build/][Docker build documentation]]
+
+** Week 31: Capstone operations and LFCS review
+- Learn: Monitoring, logs, least-privilege access, NetworkPolicies, Linux administration objectives, and timed troubleshooting.
+- Practical task: Diagnose simulated Linux and Kubernetes failures in disposable environments. Review LFCS domains and practise timed command-line tasks.
+- Checkpoint: Demonstrate a diagnosis and recovery; list remaining LFCS gaps.
+- Resources:
+  - [[https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/][LFCS certification and competency domains]]
+  - [[https://docs.kernel.org/admin-guide/README.html][Linux kernel administration guides]]
+  - [[https://man7.org/linux/man-pages/][Linux man-pages project]]
+  - [[https://kubernetes.io/docs/tasks/debug/][Kubernetes debugging tasks]]
+
+** Week 32: LFCS and CKA review
+- Learn: Practise timed Linux administration and Kubernetes command-line tasks. Review the current exam objectives and exam environments before booking.
+- Practical task: Complete separate timed mock labs for Linux administration and Kubernetes administration; revisit weak areas.
+- Checkpoint: Document readiness and remaining gaps for both certifications. Schedule the exams when practice results show readiness.
+- Resources:
+  - [[https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/][LFCS certification]]
+  - [[https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/][CKA certification]]
+  - [[https://kubernetes.io/docs/reference/kubectl/][kubectl reference]]
+
+* Certification targets
+
+** Primary certifications
+- Linux Foundation Certified System Administrator (LFCS): Selected Linux certification goal. Prepare with timed, hands-on Linux administration practice, using the current LFCS domains and exam information published by the Linux Foundation.
+- Certified Kubernetes Administrator (CKA): Primary Kubernetes certification goal. Prepare with timed, hands-on cluster administration and troubleshooting practice.
+
+** Optional certifications
+- Python: PCEP (entry-level) or PCAP (associate-level), if a Python credential is useful for your goals. Prioritize the projects and tests in this plan over collecting multiple language certificates.
+- Go: No Go certification target in this plan. Use the tested Go service or CLI and its documentation as evidence of skill.
+- Rust: No Rust certification target in this plan. Use the tested Rust utility and its documentation as evidence of skill.
+- CKAD: Optional later goal; not a prerequisite for the CKA.
+- CKS: Optional later specialization; review the current prerequisites before planning it.
+
+* Final portfolio checklist
+
+- A Git repository with clear folders, README files, and a weekly changelog.
+- Python automation tool with tests and documented error handling.
+- Go service or CLI with tests and a container image.
+- Rust utility with tests and documented usage.
+- Ansible inventory, playbooks, reusable role, lint results, and Vault workflow.
+- Kubernetes manifests for a deployed application, with configuration, probes, resources, networking, and security controls.
+- Capstone notes showing monitoring, troubleshooting, recovery, and design decisions.
+- LFCS and CKA practice results, weak-area notes, and exam-readiness decision.

@@ -1,0 +1,82 @@
+#+TITLE: Docker Learning Path
+#+AUTHOR: Benjamin Reinicke
+#+DATE: 2026-11-15
+#+OPTIONS: toc:nil num:nil
+
+* Install
+  ** Prerequisites
+    - My System:
+      - OS: Debian 13 trixie
+      - Architecture: arm64
+    - Docker Account (enable 2FA from the start)
+
+  ** Required Packages
+    - Configure Debian: 
+      - Configuration:
+        #+begin_src bash
+           sudo apt update
+           sudo apt install ca-certificates curl
+           sudo install -m 0755 -d /etc/apt/keyrings
+           sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+           sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+           sudo tee /etc/apt/sources.list.d/debian.sources <<EOF
+           Types: deb
+           URIs: https://download.docker.com/linux/debian
+           Suites: trixie
+           Components: stable
+           Architectures: arm64
+           Signed-By: /etc/apt/keyrings/docker.asc
+           EOF
+        #+end_src
+    - Install Docker:
+      - Installation:
+        #+begin_src bash
+          sudo apt update
+          sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+        #+end_src
+    - check the service, if its not running enable and start it
+      - Services:
+        #+begin_src bash
+          sudo systemctl status docker
+          sudo systemctl enable docker --start
+        #+end_src
+* Config
+    - Install Docker Credentials:
+      - create Directory:
+        #+begin_src bash
+          mkdir -p ~/.docker/
+          tee ~/.docker/config.json
+          chmod 700 ~/.docker/
+          chmod 600 ~/.docker/config.json
+        #+end_src
+      - install Packages:
+        #+begin_src bash
+          sudo apt install pass gnupg golang-docker-credential-helpers
+        #+end_src
+      - configure GPG key
+        #+begin_src bash
+          gpg --full-generate-key
+        #+end_src
+      - list key-id
+        #+begin_src bash
+          gpg --list-secret-keys --keyid-format LONG
+        #+end_src
+      - result Format: sec <keytype>/<key><date>[SC]
+      - initialaze pass with the key
+        #+begin_src bash
+          pass init <key>
+        #+end_src
+      - add the following lines to ".docker/config.json"
+        #+begin_src json
+          {
+            "credsStore": "pass"
+          }
+        #+end_src
+      - login to docker
+        #+begin_src bash
+          docker login
+
+        #+end_src
+* Basics
+
