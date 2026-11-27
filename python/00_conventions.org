@@ -1,0 +1,20 @@
+#+TITLE: Python Conventions
+#+AUTHOR: Benjamin Reinicke
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Course
+** Python Basics
+** Instructor: https://www.freecodecamp.org/learn/python-v9
+
+* Conventions
+** Naming
+- Variables
+  - ONLY start with letter or underscore
+  - case-sensitive
+  - no reserved keywords
+  - names should be descriptive
+
+** Comments
+- start with #
+- used for explanations, reminders, clarifications 
